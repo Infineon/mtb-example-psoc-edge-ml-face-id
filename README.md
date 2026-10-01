@@ -19,7 +19,7 @@ This code example supports the following MIPI DSI display and USB cameras:
 
 [View this README on GitHub.](https://github.com/Infineon/mtb-example-psoc-edge-ml-face-id)
 
-[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDIxODciLCJTcGVjIE51bWJlciI6IjAwMi00MjE4NyIsIkRvYyBUaXRsZSI6IlBTT0MmdHJhZGU7IEVkZ2UgTUNVOiBNYWNoaW5lIGxlYXJuaW5nIC0gZmFjZSBJRCBkZW1vIiwicmlkIjoic2FuamVldi5tYWp1bWRhckBpbmZpbmVvbi5jb20iLCJEb2MgdmVyc2lvbiI6IjEuMy4xIiwiRG9jIExhbmd1YWdlIjoiRW5nbGlzaCIsIkRvYyBEaXZpc2lvbiI6Ik1DRCIsIkRvYyBCVSI6IklDVyIsIkRvYyBGYW1pbHkiOiJQU09DIn0=)
+[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDIxODciLCJTcGVjIE51bWJlciI6IjAwMi00MjE4NyIsIkRvYyBUaXRsZSI6IlBTT0MmdHJhZGU7IEVkZ2UgTUNVOiBNYWNoaW5lIGxlYXJuaW5nIC0gZmFjZSBJRCBkZW1vIiwicmlkIjoic2FuamVldi5tYWp1bWRhckBpbmZpbmVvbi5jb20iLCJEb2MgdmVyc2lvbiI6IjEuMy4yIiwiRG9jIExhbmd1YWdlIjoiRW5nbGlzaCIsIkRvYyBEaXZpc2lvbiI6Ik1DRCIsIkRvYyBCVSI6IklDVyIsIkRvYyBGYW1pbHkiOiJQU09DIn0=)
 
 See the [Design and implementation](docs/design_and_implementation.md) for the functional description of this code example.
 
@@ -242,6 +242,7 @@ Document title: *CE242187* – *PSOC&trade; Edge MCU: Machine learning - face ID
  1.2.0   | Added web streaming functionality for KIT_PSE84_AI
  1.3.0   | Added support for KIT_PSE84_HMI
  1.3.1   | Updated linker scripts for GCC_ARM toolchain
+ 1.3.2   | ECO configurations update for KIT_PSE84_HMI
 <br>
 
 
