@@ -191,6 +191,11 @@ ifeq ($(ENABLE_WEB_STREAMING),true)
 endif
 endif
 
+# Check which kit is being used
+ifeq (APP_KIT_PSE846_EVAL_EPC2, $(TARGET))
+DEFINES+=USE_KIT_PSE846_EVAL
+endif
+
 # HMI kit uses ST7701S display (512x480) with USB camera
 ifeq (APP_KIT_PSE84_HMI, $(TARGET))
 DEFINES+=USE_KIT_PSE84_HMI

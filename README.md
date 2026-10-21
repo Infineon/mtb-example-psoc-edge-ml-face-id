@@ -19,13 +19,13 @@ This code example supports the following MIPI DSI display and USB cameras:
 
 [View this README on GitHub.](https://github.com/Infineon/mtb-example-psoc-edge-ml-face-id)
 
-[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDIxODciLCJTcGVjIE51bWJlciI6IjAwMi00MjE4NyIsIkRvYyBUaXRsZSI6IlBTT0MmdHJhZGU7IEVkZ2UgTUNVOiBNYWNoaW5lIGxlYXJuaW5nIC0gZmFjZSBJRCBkZW1vIiwicmlkIjoic2FuamVldi5tYWp1bWRhckBpbmZpbmVvbi5jb20iLCJEb2MgdmVyc2lvbiI6IjEuMy4yIiwiRG9jIExhbmd1YWdlIjoiRW5nbGlzaCIsIkRvYyBEaXZpc2lvbiI6Ik1DRCIsIkRvYyBCVSI6IklDVyIsIkRvYyBGYW1pbHkiOiJQU09DIn0=)
+[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDIxODciLCJTcGVjIE51bWJlciI6IjAwMi00MjE4NyIsIkRvYyBUaXRsZSI6IlBTT0MmdHJhZGU7IEVkZ2UgTUNVOiBNYWNoaW5lIGxlYXJuaW5nIC0gZmFjZSBJRCBkZW1vIiwicmlkIjoic2FuamVldi5tYWp1bWRhckBpbmZpbmVvbi5jb20iLCJEb2MgdmVyc2lvbiI6IjEuNC4wIiwiRG9jIExhbmd1YWdlIjoiRW5nbGlzaCIsIkRvYyBEaXZpc2lvbiI6Ik1DRCIsIkRvYyBCVSI6IklDVyIsIkRvYyBGYW1pbHkiOiJQU09DIn0=)
 
 See the [Design and implementation](docs/design_and_implementation.md) for the functional description of this code example.
 
 ## Requirements
 
-- [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) v3.7 or later (tested with v3.8)
+- [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) v3.7 or later (tested with v3.9)
 - Board support package (BSP) minimum required version: 1.3.0
 - Programming language: C
 - Associated parts: All [PSOC&trade; Edge MCU](https://www.infineon.com/products/microcontroller/32-bit-psoc-arm-cortex/32-bit-psoc-edge-arm) parts
@@ -33,7 +33,7 @@ See the [Design and implementation](docs/design_and_implementation.md) for the f
 ## Supported toolchains (make variable 'TOOLCHAIN')
 
 - GNU Arm&reg; Embedded Compiler v14.2.1 (`GCC_ARM`) – Default value of `TOOLCHAIN`
-- LLVM Embedded Toolchain for Arm&reg; v19.1.5 (`LLVM_ARM`)
+- Arm&reg; Toolchain for Embedded v22.1 (`LLVM_ARM`)
 
 > **Note:** This code example may fail to build in RELEASE mode for GCC_ARM Compiler as the version of the `GCC_ARM` toolchain supported in ModusToolbox&trade; does not recognize a few of the helium instructions of CMSIS-DSP library.
 
@@ -43,35 +43,39 @@ See the [Design and implementation](docs/design_and_implementation.md) for the f
 - [PSOC&trade; Edge E84 Evaluation Kit](https://www.infineon.com/KIT_PSE84_EVAL) (`KIT_PSE84_EVAL_EPC4`)
 - [PSOC&trade; Edge E84 AI Kit](https://www.infineon.com/KIT_PSE84_AI) (`KIT_PSE84_AI`)
 - [PSOC&trade; Edge E84 HMI Kit](https://www.infineon.com/KIT_PSE84_HMI) (`KIT_PSE84_HMI`)
+- [PSOC&trade; Edge E846 Evaluation Kit](https://www.infineon.com/KIT_PSE846_EVAL) (`KIT_PSE846_EVAL_EPC2`)
 
 ## Hardware setup
 
 This example uses the board's default configuration. See the kit user guide to ensure that the board is configured correctly.
 
-Ensure the following jumper and pin configuration on board:
-- BOOT SW are in the HIGH/ON position
-- J20 and J21 are in the tristate/not connected (NC) position for the PSOC&trade; Edge E84 Evaluation Kit
+Ensure the following jumper and pin configuration on the board.
+- BOOT SW must be in the HIGH/ON position
+- J20 and J21 must be in the tristate/not connected (NC) position (for the PSOC&trade; Edge E84 Evaluation Kit)
+- All SW8 DIP switches in OFF position (for the PSOC&trade; Edge E846 Evaluation Kit)
+
 
 > **Note:** This hardware setup is not required for the KIT_PSE84_AI kit.
 
-### Supported display and electrical connection with KIT_PSE84_EVAL and KIT_PSE84_AI
+### Supported display and electrical connection with KIT_PSE84_EVAL, KIT_PSE84_AI and KIT_PSE846_EVAL
 
 **Waveshare 4.3 inch Raspberry Pi DSI 800*480 pixel display:** This display is supported by default. <br>
 
-Connect the FPC 15-pin cable between the display connector and the PSOC&trade; Edge E84's RPI MIPI DSI connector, as shown in **Table 1** and **Figure 1**. <br>
+Connect the FPC 15-pin cable between the display connector and the PSOC&trade; Edge E84/E846's RPI MIPI DSI connector, as shown in **Table 1** and **Figure 1**. <br>
 
-**Table 1: PSOC&trade; Edge E84 Kit connections**
+**Table 1: PSOC&trade; Edge E84/E846 Kit connections**
 
 Kit's name                                      | DSI connector
 ------------------------------------------------|----------------------------------------
 PSOC&trade; Edge E84 Evaluation Kit             | J39
 PSOC&trade; Edge E84 AI Kit                     | J10
+PSOC&trade; Edge E846 Evaluation Kit            | J39
 
 Kit's name                                      | USB camera's connector
 ------------------------------------------------|-------------------------
 PSOC&trade; Edge E84 Evaluation Kit             | J27
 PSOC&trade; Edge E84 AI Kit                     | J2
-
+PSOC&trade; Edge E846 Evaluation Kit            | J43
 
 > **Note:** The USB Host on KIT_PSE84_AI is a Type-C connector. So, a Type-A to Type-C converter is required to connect the USB camera.
 
@@ -222,7 +226,7 @@ Application notes  | [AN235935](https://www.infineon.com/AN235935) – Getting s
 Code examples  | [Using ModusToolbox&trade;](https://github.com/Infineon/Code-Examples-for-ModusToolbox-Software) on GitHub
 Device documentation | [PSOC&trade; Edge MCU datasheets](https://www.infineon.com/products/microcontroller/32-bit-psoc-arm-cortex/32-bit-psoc-edge-arm#documents) <br> [PSOC&trade; Edge MCU reference manuals](https://www.infineon.com/products/microcontroller/32-bit-psoc-arm-cortex/32-bit-psoc-edge-arm#documents)
 Development kits | Select your kits from the [Evaluation board finder](https://www.infineon.com/cms/en/design-support/finder-selection-tools/product-finder/evaluation-board)
-Libraries  | [mtb-dsl-pse8xxgp](https://github.com/Infineon/mtb-dsl-pse8xxgp) – Device support library for PSE8XXGP <br> [retarget-io](https://github.com/Infineon/retarget-io) – Utility library to retarget STDIO messages to a UART port
+Libraries  | [mtb-dsl-pse8xxgp](https://github.com/Infineon/mtb-dsl-pse8xxgp) – Device support library for PSE8XXGP <br> [mtb-dsl-pse8x6](https://github.com/Infineon/mtb-dsl-pse8x6) – Device support library for PSE8X6 <br> [retarget-io](https://github.com/Infineon/retarget-io) – Utility library to retarget STDIO messages to a UART port
 Tools  | [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) – ModusToolbox&trade; software is a collection of easy-to-use libraries and tools enabling rapid development with Infineon MCUs for applications ranging from wireless and cloud-connected systems, edge AI/ML, embedded sense and control, to wired USB connectivity using PSOC&trade; Industrial/IoT MCUs, AIROC&trade; Wi-Fi and Bluetooth&reg; connectivity devices, XMC&trade; Industrial MCUs, and EZ-USB&trade;/EZ-PD&trade; wired connectivity controllers. ModusToolbox&trade; incorporates a comprehensive set of BSPs, HAL, libraries, configuration tools, and provides support for industry-standard IDEs to fast-track your embedded application development
 
 <br>
@@ -243,6 +247,8 @@ Document title: *CE242187* – *PSOC&trade; Edge MCU: Machine learning - face ID
  1.3.0   | Added support for KIT_PSE84_HMI
  1.3.1   | Updated linker scripts for GCC_ARM toolchain
  1.3.2   | ECO configurations update for KIT_PSE84_HMI
+ 1.4.0   | Updated linker script to support LLVM ATfE v22.1.0 <br> Added support for KIT_PSE846_EVAL_EPC2
+
 <br>
 
 
