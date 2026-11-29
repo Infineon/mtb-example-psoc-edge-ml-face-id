@@ -3895,7 +3895,7 @@
                         <Param id="offset" value="0x00100000"/>
                         <Param id="regionId" value="cm55_psram"/>
                         <Param id="reservedGuid" value="USER_DEFINED"/>
-                        <Param id="size" value="0x03F00000"/>
+                        <Param id="size" value="0x00F00000"/>
                     </Parameters>
                 </Personality>
                 <Personality template="protection" version="1.0" instance="lyICW4XqF-w">

@@ -102,14 +102,14 @@
             <MemoryMapped>true</MemoryMapped>
             <DualQuad>None</DualQuad>
             <StartAddress>0x64000000</StartAddress>
-            <Size>0x4000000</Size>
-            <EndAddress>0x67FFFFFF</EndAddress>
+            <Size>0x1000000</Size>
+            <EndAddress>0x64FFFFFF</EndAddress>
             <WriteEnable>true</WriteEnable>
             <Encrypt>false</Encrypt>
             <DataSelect>OCTAL_SPI_DATA_0_7</DataSelect>
             <MemoryConfigsPath>S70KS1283 (200 MHz)</MemoryConfigsPath>
             <ConfigDataInFlash>false</ConfigDataInFlash>
-            <MergeTimeout>CY_SMIF_MERGE_TIMEOUT_4096_CYCLES</MergeTimeout>
+            <MergeTimeout>CY_SMIF_MERGE_TIMEOUT_256_CYCLES</MergeTimeout>
         </SlotConfig>
         <SlotConfig>
             <SlaveSlot>7</SlaveSlot>

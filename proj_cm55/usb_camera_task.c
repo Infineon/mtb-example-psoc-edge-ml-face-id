@@ -916,21 +916,14 @@ static void _OnDevReady ( U8 DevIndex )
                               {
                                   if ( Frame.bFrameIntervalType == 0 )
                                   {
-                                      /*
-                                     Frame interval type zero (continuous frame interval)
-                                     is almost never used by any device.
-                                     This sample does not explicitly handle it.
-                                       */
+                                      /* frame interval type zero (continuous frame interval) is almost never used by any device */
                                       USBH_Logf_Application(
-                                              "    Frame Index %d, type %s, x %d, y %d, %d min frame interval, %d max frame interval, %d interval step",
+                                              "    Frame Index %d, type %s, x %d, y %d, interval type %d",
                                               j,
                                               _FrameType2Str(Frame.FrameType),
                                               Frame.wWidth,
                                               Frame.wHeight,
-                                              Frame.bFrameIntervalType,
-                                              Frame.u.dwMinFrameInterval,
-                                              Frame.u.dwMaxFrameInterval,
-                                              Frame.u.dwFrameIntervalStep);
+                                              Frame.bFrameIntervalType);
                                   }
                                   else
                                   {
